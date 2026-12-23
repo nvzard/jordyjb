@@ -93,7 +93,7 @@
 
     .countdown {
       display: flex;
-      align-items: baseline;
+      align-items: flex-start;
       justify-content: center;
       gap: clamp(0.15em, 0.22em, 0.28em);
       font-size: clamp(3.4rem, 13vw, 8.75rem);
@@ -108,11 +108,28 @@
       transition: filter 0.8s ease;
     }
 
+    .unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.35rem, 1.1vh, 0.65rem);
+    }
+
     .segment {
       background: linear-gradient(180deg, #ffffff 15%, var(--text-lo) 115%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+    }
+
+    .label {
+      font-size: clamp(0.62rem, 1.25vw, 0.78rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      text-transform: uppercase;
+      color: rgba(159, 176, 199, 0.64);
     }
 
     .sep {
@@ -233,11 +250,20 @@
     <div class="header">
       <h1 class="heading">Jordy's Jailbreak Release Countdown</h1>
       <div class="countdown" id="countdown" role="timer" aria-live="off">
-        <span class="segment" id="hours">00</span>
+        <div class="unit">
+          <span class="segment" id="hours">00</span>
+          <span class="label">Hours</span>
+        </div>
         <span class="sep" aria-hidden="true">:</span>
-        <span class="segment" id="minutes">00</span>
+        <div class="unit">
+          <span class="segment" id="minutes">00</span>
+          <span class="label">Mins</span>
+        </div>
         <span class="sep" aria-hidden="true">:</span>
-        <span class="segment" id="seconds">00</span>
+        <div class="unit">
+          <span class="segment" id="seconds">00</span>
+          <span class="label">Secs</span>
+        </div>
       </div>
     </div>
 
