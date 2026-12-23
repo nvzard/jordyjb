@@ -141,9 +141,18 @@
       animation: pulse-sep 1s ease-in-out infinite;
     }
 
+    .card-link {
+      display: block;
+      width: min(620px, 100%);
+      text-decoration: none;
+      border-radius: clamp(16px, 2.4vw, 22px);
+      outline: none;
+      cursor: pointer;
+    }
+
     .card-wrap {
       position: relative;
-      width: min(700px, 100%);
+      width: 100%;
       border-radius: clamp(16px, 2.4vw, 22px);
       padding: 1px;
       background: linear-gradient(
@@ -155,7 +164,26 @@
       box-shadow:
         0 30px 90px -20px rgba(0, 0, 0, 0.95),
         0 0 70px -15px rgba(var(--accent), 0.22);
-      transition: box-shadow 0.8s ease, transform 0.6s ease;
+      transition: box-shadow 0.35s ease, transform 0.35s ease, background 0.35s ease;
+    }
+
+    .card-link:hover .card-wrap,
+    .card-link:focus-visible .card-wrap {
+      transform: translateY(-2px);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.32) 0%,
+        rgba(var(--accent), 0.25) 55%,
+        rgba(var(--accent), 0.45) 100%
+      );
+      box-shadow:
+        0 34px 95px -20px rgba(0, 0, 0, 0.95),
+        0 0 85px -10px rgba(var(--accent), 0.38);
+    }
+
+    .card-link:focus-visible .card-wrap {
+      outline: 2px solid rgba(var(--accent), 0.75);
+      outline-offset: 4px;
     }
 
     .progress {
@@ -267,14 +295,16 @@
       </div>
     </div>
 
-    <div class="card-wrap">
-      <div class="progress" aria-hidden="true">
-        <div class="progress-bar" id="progressBar"></div>
+    <a class="card-link" href="https://x.com/couldbeautism/status/2135538928954626527" target="_blank" rel="noopener noreferrer" aria-label="View post on X by Jordy (@couldbeautism)">
+      <div class="card-wrap">
+        <div class="progress" aria-hidden="true">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="card">
+          <img src="tweet.png?v=2" alt="Jordy (@couldbeautism) post announcing 12AM AEST (6am 24th USA LA TIME) and confirming all current firmware are jailbreakable" />
+        </div>
       </div>
-      <div class="card">
-        <img src="tweet.png" alt="Jordy (@couldbeautism) post announcing 12AM AEST (6am 24th USA LA TIME)" />
-      </div>
-    </div>
+    </a>
   </main>
 
   <script>
