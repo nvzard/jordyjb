@@ -352,6 +352,25 @@
 
       update();
     })();
+
+    // Silent visit tracking via Abacus (counted once per browser)
+    (() => {
+      const COUNTED_KEY = "jordyjb_counted";
+      try {
+        if (localStorage.getItem(COUNTED_KEY)) return;
+      } catch {
+        return;
+      }
+
+      fetch("https://abacus.jasoncameron.dev/hit/nvzard.github.io/jordyjb-visits")
+        .then((res) => {
+          if (!res.ok) return;
+          try {
+            localStorage.setItem(COUNTED_KEY, "1");
+          } catch {}
+        })
+        .catch(() => {});
+    })();
   </script>
 </body>
 </html>
