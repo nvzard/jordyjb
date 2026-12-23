@@ -301,7 +301,7 @@
           <div class="progress-bar" id="progressBar"></div>
         </div>
         <div class="card">
-          <img src="tweet.png?v=2" alt="Jordy (@couldbeautism) post announcing 12AM AEST (6am 24th USA LA TIME) and confirming all current firmware are jailbreakable" />
+          <img src="tweet.png?v=3" alt="Jordy (@couldbeautism) thread announcing the Christmas Day release, confirming all current firmware are jailbreakable, and updating the time to 12am NZ time" />
         </div>
       </div>
     </a>
@@ -309,8 +309,8 @@
 
   <script>
     (() => {
-      // 12:00 AM Dec 25, 2026 AEST (UTC+10) === 6:00 AM Dec 24, 2026 PST (UTC-8)
-      const TARGET_MS = Date.parse("2026-12-24T14:00:00Z");
+      // 12:00 AM Dec 25, 2026 NZDT (UTC+13) === 3:00 AM Dec 24, 2026 PST (UTC-8)
+      const TARGET_MS = Date.parse("2026-12-24T11:00:00Z");
       const START_MS = Date.parse("2026-12-23T05:50:00Z");
 
       const hoursEl = document.getElementById("hours");
