@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>--:--:--</title>
+  <title>Jordy's Jailbreak Release Countdown</title>
   <meta name="theme-color" content="#000000" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -72,6 +72,23 @@
       width: 100%;
       max-width: 760px;
       gap: clamp(1.5rem, 4.2vh, 3rem);
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.5rem, 1.5vh, 0.9rem);
+      text-align: center;
+    }
+
+    .heading {
+      font-size: clamp(1.05rem, 2.5vw, 1.5rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: rgba(255, 255, 255, 0.78);
+      text-shadow: 0 0 28px rgba(var(--accent), 0.25);
     }
 
     .countdown {
@@ -213,12 +230,15 @@
   <div class="vignette" aria-hidden="true"></div>
 
   <main class="stage">
-    <div class="countdown" id="countdown" role="timer" aria-live="off">
-      <span class="segment" id="hours">00</span>
-      <span class="sep" aria-hidden="true">:</span>
-      <span class="segment" id="minutes">00</span>
-      <span class="sep" aria-hidden="true">:</span>
-      <span class="segment" id="seconds">00</span>
+    <div class="header">
+      <h1 class="heading">Jordy's Jailbreak Release Countdown</h1>
+      <div class="countdown" id="countdown" role="timer" aria-live="off">
+        <span class="segment" id="hours">00</span>
+        <span class="sep" aria-hidden="true">:</span>
+        <span class="segment" id="minutes">00</span>
+        <span class="sep" aria-hidden="true">:</span>
+        <span class="segment" id="seconds">00</span>
+      </div>
     </div>
 
     <div class="card-wrap">
@@ -260,7 +280,7 @@
         hoursEl.textContent = hStr;
         minutesEl.textContent = mStr;
         secondsEl.textContent = sStr;
-        document.title = `${hStr}:${mStr}:${sStr}`;
+        document.title = `${hStr}:${mStr}:${sStr} — Jordy's Jailbreak Release Countdown`;
 
         const elapsed = Math.min(1, Math.max(0, (now - START_MS) / (TARGET_MS - START_MS)));
         progressBar.style.width = `${(elapsed * 100).toFixed(2)}%`;
