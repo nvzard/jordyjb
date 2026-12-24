@@ -260,6 +260,60 @@
       animation: pulse-sep 1s ease-in-out infinite;
     }
 
+    .status-update {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.85rem, 2vh, 1.2rem);
+      width: min(540px, 100%);
+    }
+
+    .status {
+      width: 100%;
+      padding: 0.7rem 1.2rem;
+      border-radius: 14px;
+      font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: -0.005em;
+      text-align: center;
+      text-wrap: balance;
+      color: rgba(255, 250, 242, 0.95);
+      background: linear-gradient(135deg, rgba(var(--xmas-gold), 0.12), rgba(var(--xmas-red), 0.08));
+      border: 1px solid rgba(var(--xmas-gold), 0.28);
+      box-shadow:
+        0 8px 28px -10px rgba(0, 0, 0, 0.75),
+        0 0 26px rgba(var(--xmas-gold), 0.1);
+    }
+
+    .status-card-wrap {
+      width: min(390px, 100%);
+      border-radius: clamp(16px, 2.4vw, 20px);
+      padding: 1px;
+      background: linear-gradient(135deg,
+          rgba(var(--xmas-gold), 0.42) 0%,
+          rgba(255, 255, 255, 0.14) 50%,
+          rgba(var(--xmas-red), 0.36) 100%);
+      box-shadow:
+        0 24px 70px -18px rgba(0, 0, 0, 0.92),
+        0 0 56px -18px rgba(var(--xmas-gold), 0.2);
+    }
+
+    .status-card {
+      width: 100%;
+      background: #1a191e;
+      border-radius: calc(clamp(16px, 2.4vw, 20px) - 1px);
+      padding: clamp(6px, 1.2vw, 10px);
+      overflow: hidden;
+    }
+
+    .status-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: clamp(10px, 1.6vw, 14px);
+    }
+
     .card-link {
       display: block;
       width: min(620px, 100%);
@@ -511,7 +565,7 @@
     <div class="header">
       <div class="eyebrow" id="eyebrow">
         <span class="flake" aria-hidden="true">❄</span>
-        <span>Early Christmas Drop · 12AM NZDT</span>
+        <span>Release Delayed · Waiting on Drop</span>
         <span class="flake" aria-hidden="true">❄</span>
       </div>
       <h1 class="heading">Jordy's Jailbreak Release Countdown</h1>
@@ -532,6 +586,18 @@
         </div>
       </div>
     </div>
+
+    <section class="status-update" aria-label="Latest status update">
+      <p class="status" id="status" role="status" aria-live="polite">
+        Jordy is moving houses — will probably release in a few hours.
+      </p>
+      <div class="status-card-wrap">
+        <div class="status-card">
+          <img src="status-update.jpg"
+            alt="Discord message from Jordy at 4:38 PM saying 'IM MOVING HOUSE' with a photo of furniture, pillows, and moving boxes" />
+        </div>
+      </div>
+    </section>
 
     <a class="card-link" href="https://x.com/couldbeautism/status/2135538928954626527" target="_blank"
       rel="noopener noreferrer" aria-label="View post on X by Jordy (@couldbeautism)">
@@ -619,10 +685,10 @@
 
         if (remainingMs <= 0) {
           document.body.classList.add("done");
+          document.title = "Delayed — Jordy's Jailbreak Release Countdown";
           if (eyebrowEl) {
-            eyebrowEl.innerHTML = '<span class="flake" aria-hidden="true">✦</span><span>Merry Christmas — It\'s Time</span><span class="flake" aria-hidden="true">✦</span>';
+            eyebrowEl.innerHTML = '<span class="flake" aria-hidden="true">❄</span><span>Release Delayed · Waiting on Drop</span><span class="flake" aria-hidden="true">❄</span>';
           }
-          document.dispatchEvent(new CustomEvent("jordyjb:done"));
           return;
         }
 
